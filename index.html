@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDE Roadmap &amp; 5-Hour Daily Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            zinc: {
+              950: '#09090b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.07) 0px, transparent 42%),
+        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 48%);
+      background-attachment: fixed;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(24, 24, 27, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18181b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+  </style>
+</head>
+<body class="text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Active Session Banner -->
+  <div id="active-banner" class="hidden sticky top-0 z-40 border-b border-zinc-800/90 bg-zinc-950/92 backdrop-blur-md shadow-xl shadow-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <span class="relative flex h-3 w-3 shrink-0 mt-1 sm:mt-0">
+          <span id="banner-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span id="banner-dot" class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Active Session</span>
+            <span id="banner-title" class="text-sm sm:text-base font-bold text-white truncate"></span>
+          </div>
+          <div id="banner-focus-row" class="text-xs text-zinc-400 truncate mt-0.5">
+            <!-- Pinned focus topics rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+        <span id="banner-time" class="font-mono tabular-nums text-lg sm:text-xl font-bold text-white tracking-tight">01:00:00</span>
+        <button id="banner-toggle-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition cursor-pointer">
+          Pause
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+    <!-- Header & Controls -->
+    <header class="glass-panel border border-zinc-800/90 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/40 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-emerald-400 mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="today-date-label">Today</span>
+            <span class="text-zinc-600">•</span>
+            <span class="text-zinc-300">5-Hour Structured Sprint</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            SDE Roadmap &amp; 5-Hour Daily Tracker
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1 flex flex-wrap items-center gap-1.5">
+            <span>Curriculum &amp; P0/P1/P2 priorities powered by</span>
+            <a
+              href="https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 underline underline-offset-2 font-medium transition"
+            >
+              <span>aasthas2022/SDE-Interview-and-Prep-Roadmap</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="sound-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 transition cursor-pointer" title="Toggle completion chime">
+            <span id="sound-icon"></span>
+            <span id="sound-label">Sound: On</span>
+          </button>
+
+          <button id="export-json-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Export JSON</span>
+          </button>
+
+          <label for="import-json-input" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>Import JSON</span>
+          </label>
+          <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+
+          <button id="reset-today-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Reset Today</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Priority Filter Bar & Search Input -->
+      <div class="mt-5 pt-5 border-t border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="priority-filter-bar" class="flex flex-wrap items-center gap-1.5">
+          <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">All Topics</button>
+          <button data-filter="P0" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">P0 Must-Know</button>
+          <button data-filter="P1" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">P1 Important</button>
+          <button data-filter="P2" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">P2 Advanced</button>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="topic-search-input"
+            type="text"
+            placeholder="Search roadmap topics (e.g., Kafka, DP, RAG)..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-zinc-950/90 border border-zinc-800 text-xs sm:text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500 transition"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 cursor-pointer" title="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Overview Dashboard (4 Compact Metric Cards) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <!-- Card 1: Daily Timer Progress -->
+      <div class="glass-panel border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Daily Timer</span>
+          <span id="metric-timer-pct" class="font-mono tabular-nums text-xs font-bold text-sky-400">0.0%</span>
+        </div>
+        <div id="metric-timer-text" class="font-mono tabular-nums text-lg sm:text-xl font-bold text-white mt-1.5">
+          00:00:00 / 05:00:00
+        </div>
+        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mt-3 border border-zinc-800">
+          <div id="metric-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 via-sky-500 to-violet-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Today's Blocks Completed -->
+      <div class="glass-panel border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Today's Blocks</span>
+          <span class="w-7 h-7 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+        </div>
+        <div id="metric-blocks-text" class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white mt-1">
+          0 / 5 <span class="text-sm font-sans font-medium text-zinc-400">finished</span>
+        </div>
+        <div id="metric-blocks-dots" class="flex items-center gap-1.5 mt-3">
+          <!-- 5 block indicator pills rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Card 3: Overall Roadmap Mastery -->
+      <div class="glass-panel border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Roadmap Mastery</span>
+          <span id="metric-mastery-pct" class="font-mono tabular-nums text-xs font-bold text-emerald-400">0%</span>
+        </div>
+        <div id="metric-mastery-text" class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white mt-1">
+          0 / 0 <span class="text-sm font-sans font-medium text-zinc-400">topics</span>
+        </div>
+        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mt-3 border border-zinc-800">
+          <div id="metric-mastery-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 4: P0 Readiness -->
+      <div class="glass-panel border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">P0 Readiness</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">MUST-KNOW</span>
+        </div>
+        <div class="flex items-baseline justify-between mt-1">
+          <span id="metric-p0-pct" class="font-mono tabular-nums text-xl sm:text-2xl font-bold text-rose-400">0%</span>
+          <span id="metric-p0-count" class="font-mono tabular-nums text-xs text-zinc-400">0 / 0 P0</span>
+        </div>
+        <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mt-3 border border-zinc-800">
+          <div id="metric-p0-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five 1-Hour Daily Blocks Grid -->
+    <main id="blocks-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+      <!-- 5 Track Cards injected dynamically -->
+    </main>
+
+    <!-- Daily History Log Panel -->
+    <section class="glass-panel border border-zinc-800/90 rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/30 mt-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Daily History Log</span>
+            <span id="history-count-badge" class="px-2 py-0.5 text-xs rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono">0 days</span>
+          </h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Save your daily study sessions, pinned focus topics, and key takeaways.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="save-today-log-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Save Today to Log</span>
+          </button>
+          <button id="clear-history-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-rose-400 transition cursor-pointer">
+            Clear Log
+          </button>
+        </div>
+      </div>
+
+      <div id="history-list" class="mt-4 space-y-3">
+        <!-- Saved daily logs rendered here -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-zinc-500 border-t border-zinc-900 mt-8">
+    Auto-saved locally in your browser • Roadmap mastery is cumulative across days; Reset Today only resets daily timers &amp; pins.
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-zinc-900 border border-zinc-700 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- Reset Today Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-white">Reset Today's Timers?</h2>
+      </div>
+      <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+        This resets all 5 daily timers to their target durations and clears today's completion badges. Your <strong class="text-zinc-200">cumulative roadmap checkmarks</strong> will be preserved.
+      </p>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <button id="cancel-reset-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="save-and-reset-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
+          Save to Log &amp; Reset
+        </button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
+          Reset Only
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Resource Link Modal -->
+  <div id="resource-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+          </svg>
+          <span>Attach Study Resource</span>
+        </h2>
+        <button id="close-resource-modal-btn" class="text-zinc-500 hover:text-zinc-300 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p id="resource-modal-topic" class="text-xs text-zinc-400 mb-4 truncate"></p>
+      <form id="resource-modal-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Resource Label</label>
+          <input id="res-label-input" type="text" required placeholder="e.g., Striver Video / LC 146 / My Notes" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">URL</label>
+          <input id="res-url-input" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Type</label>
+          <select id="res-type-input" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
+            <option value="Guide">Guide / Article</option>
+            <option value="Practice">Practice / Problems</option>
+            <option value="Docs">Official Docs</option>
+            <option value="Video">Video / Course</option>
+            <option value="Book">Book / Deep Dive</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-resource-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">Add Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * SDE Roadmap & 5-Hour Daily Tracker
+     * Implements aasthas2022/SDE-Interview-and-Prep-Roadmap with P0/P1/P2 priorities
+     * and curated, verified high-signal study resources per topic.
+     * Zero external build dependencies. Full localStorage persistence.
+     */
+
+    const STORAGE_KEY = 'sde_roadmap_5hr_tracker_v2';
+
+    const DEFAULT_BLOCKS = [
+      {
+        id: 'dsa',
+        number: 1,
+        title: 'Data Structures & Algorithms',
+        accent: 'emerald',
+        targetSeconds: 3600,
+        remainingSeconds: 3600,
+        completed: false,
+        expanded: true,
+        notes: '',
+        starterResources: [
+          { label: 'NeetCode 150 Roadmap', url: 'https://neetcode.io/roadmap', type: 'Practice' },
+          { label: 'Striver A2Z DSA Sheet', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', type: 'Guide' },
+          { label: 'CP-Algorithms', url: 'https://cp-algorithms.com/', type: 'Docs' },
+          { label: 'VisuAlgo Visualizer', url: 'https://visualgo.net/en', type: 'Video' }
+        ],
+        subcategories: [
+          {
+            id: 'dsa-ds',
+            name: 'Data Structures',
+            items: [
+              { id: 'dsa-ds-1', text: 'Arrays & Two-Pointer / Sliding Window', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Roadmap', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'Striver A2Z', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', type: 'Guide' }] },
+              { id: 'dsa-ds-2', text: 'Linked Lists (Singly, Doubly, Circular, Lock-free)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Linked List', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'VisuAlgo LL', url: 'https://visualgo.net/en/list', type: 'Video' }] },
+              { id: 'dsa-ds-3', text: 'Skip Lists', priority: 'P1', done: false, pinned: false, resources: [{ label: 'CP-Algorithms', url: 'https://cp-algorithms.com/', type: 'Docs' }] },
+              { id: 'dsa-ds-4', text: 'Stacks & Queues (Array/LL, Deque, Priority Queue)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Stack/Heap', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'VisuAlgo Heap', url: 'https://visualgo.net/en/heap', type: 'Video' }] },
+              { id: 'dsa-ds-5', text: 'Hash Tables (Hash Functions, Cuckoo, Robin Hood)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'VisuAlgo Hash Table', url: 'https://visualgo.net/en/hashtable', type: 'Video' }, { label: 'Java HashMap Internals', url: 'https://www.baeldung.com/java-hashmap', type: 'Guide' }] },
+              { id: 'dsa-ds-6', text: 'Collision Resolution (Chaining, Open Addressing)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'VisuAlgo Hashing', url: 'https://visualgo.net/en/hashtable', type: 'Video' }] },
+              { id: 'dsa-ds-7', text: 'Trees (Binary Trees, BST, AVL, B-Trees, Min/Max Heaps)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Trees', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'VisuAlgo BST/AVL', url: 'https://visualgo.net/en/bst', type: 'Video' }] },
+              { id: 'dsa-ds-8', text: 'Graphs (Directed, Weighted, Bipartite, MST, BFS/DFS)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Striver Graph Series', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', type: 'Guide' }, { label: 'CP-Algorithms Graphs', url: 'https://cp-algorithms.com/graph/breadth-first-search.html', type: 'Docs' }] },
+              { id: 'dsa-ds-9', text: 'Bloom Filters & Count-Min Sketch', priority: 'P2', done: false, pinned: false, resources: [{ label: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer', type: 'Guide' }] }
+            ]
+          },
+          {
+            id: 'dsa-algo',
+            name: 'Algorithms',
+            items: [
+              { id: 'dsa-al-1', text: 'Searching (Binary Search, BFS, DFS, Hashing)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Binary Search', url: 'https://neetcode.io/roadmap', type: 'Practice' }] },
+              { id: 'dsa-al-2', text: 'Sorting (Merge Sort, Quick Sort, Heap Sort)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'VisuAlgo Sorting', url: 'https://visualgo.net/en/sorting', type: 'Video' }] },
+              { id: 'dsa-al-3', text: "Divide & Conquer (Kadane's Max Subarray, Peak Element)", priority: 'P0', done: false, pinned: false, resources: [{ label: 'Striver A2Z Arrays', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', type: 'Practice' }] },
+              { id: 'dsa-al-4', text: 'Dynamic Programming (Memoization, Tabulation, 0/1 Knapsack, Coin Change)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Striver DP Series', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', type: 'Guide' }, { label: 'NeetCode 1D/2D DP', url: 'https://neetcode.io/roadmap', type: 'Practice' }] },
+              { id: 'dsa-al-5', text: 'DP Classic Patterns (LCS, LIS, Edit Distance, Subset Sum, Rod Cutting)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'NeetCode 2D DP', url: 'https://neetcode.io/roadmap', type: 'Practice' }] },
+              { id: 'dsa-al-6', text: "Greedy (Fractional Knapsack, Kruskal's, Prim's, Graph Coloring)", priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Greedy', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'CP-Algorithms MST', url: 'https://cp-algorithms.com/graph/mst_kruskal.html', type: 'Docs' }] },
+              { id: 'dsa-al-7', text: "Greedy & Shortest Path (Dijkstra's, Activity Selection, Huffman)", priority: 'P1', done: false, pinned: false, resources: [{ label: 'CP-Algorithms Dijkstra', url: 'https://cp-algorithms.com/graph/dijkstra.html', type: 'Docs' }] },
+              { id: 'dsa-al-8', text: 'String Algorithms (Trie BFS/DFS, String Hashing, LCP, Suffix Array)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'NeetCode Tries', url: 'https://neetcode.io/roadmap', type: 'Practice' }, { label: 'CP-Algorithms Strings', url: 'https://cp-algorithms.com/string/string-hashing.html', type: 'Docs' }] },
+              { id: 'dsa-al-9', text: 'Pattern Matching (KMP, Rabin-Karp, Boyer-Moore, Z-Algorithm)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'CP-Algorithms KMP/Z', url: 'https://cp-algorithms.com/string/prefix-function.html', type: 'Docs' }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'db-cs',
+        number: 2,
+        title: 'Databases, SQL & CS Fundamentals',
+        accent: 'sky',
+        targetSeconds: 3600,
+        remainingSeconds: 3600,
+        completed: false,
+        expanded: false,
+        notes: '',
+        starterResources: [
+          { label: 'Use The Index, Luke!', url: 'https://use-the-index-luke.com/', type: 'Book' },
+          { label: 'OSTEP (OS Book - Free)', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', type: 'Book' },
+          { label: 'DataLemur SQL Practice', url: 'https://datalemur.com/questions', type: 'Practice' },
+          { label: 'Spring Boot Official Docs', url: 'https://docs.spring.io/spring-boot/index.html', type: 'Docs' }
+        ],
+        subcategories: [
+          {
+            id: 'db-sql',
+            name: 'Relational Databases & SQL',
+            items: [
+              { id: 'db-1', text: 'Relational DB Overview & Schema Design', priority: 'P0', done: false, pinned: false, resources: [{ label: 'SQLBolt Interactive', url: 'https://sqlbolt.com/', type: 'Practice' }] },
+              { id: 'db-2', text: 'ACID Properties & Transaction Isolation Levels', priority: 'P0', done: false, pinned: false, resources: [{ label: 'PostgreSQL Isolation Docs', url: 'https://www.postgresql.org/docs/current/transaction-iso.html', type: 'Docs' }] },
+              { id: 'db-3', text: 'Normalization Forms (1NF, 2NF, 3NF, BCNF)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'SQLBolt & Schema Guide', url: 'https://sqlbolt.com/', type: 'Guide' }] },
+              { id: 'db-4', text: 'SQL Joins & Query Execution Plans', priority: 'P0', done: false, pinned: false, resources: [{ label: 'DataLemur SQL', url: 'https://datalemur.com/questions', type: 'Practice' }, { label: 'Use The Index, Luke!', url: 'https://use-the-index-luke.com/', type: 'Book' }] },
+              { id: 'db-5', text: 'Database Constraints, DDL & DCL', priority: 'P0', done: false, pinned: false, resources: [{ label: 'PostgreSQL Constraints', url: 'https://www.postgresql.org/docs/current/ddl-constraints.html', type: 'Docs' }] },
+              { id: 'db-6', text: 'Indexing & Composite Indexing Strategies', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Use The Index, Luke!', url: 'https://use-the-index-luke.com/', type: 'Book' }] }
+            ]
+          },
+          {
+            id: 'cs-net-os',
+            name: 'Networking, OS & Version Control',
+            items: [
+              { id: 'cs-1', text: 'DNS, HTTP/HTTPS, TCP 3-Way Handshake vs UDP', priority: 'P0', done: false, pinned: false, resources: [{ label: 'MDN HTTP Overview', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP', type: 'Docs' }, { label: "Beej's Network Guide", url: 'https://beej.us/guide/bgnet/', type: 'Book' }] },
+              { id: 'cs-2', text: 'OS Processes, Threads, Concurrency & Synchronization', priority: 'P0', done: false, pinned: false, resources: [{ label: 'OSTEP Concurrency', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', type: 'Book' }] },
+              { id: 'cs-3', text: 'Deadlocks (4 Conditions, Prevention & Avoidance)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'OSTEP Locks & Deadlocks', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', type: 'Book' }] },
+              { id: 'cs-4', text: 'Memory Management, Paging & Virtual Memory', priority: 'P1', done: false, pinned: false, resources: [{ label: 'OSTEP Virtualization', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', type: 'Book' }] },
+              { id: 'cs-5', text: 'Git & Version Control Workflows', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Learn Git Branching', url: 'https://learngitbranching.js.org/', type: 'Practice' }] },
+              { id: 'cs-6', text: 'Java & Spring Boot Internals (JVM, Concurrency, Bean Lifecycle)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Baeldung Java Concurrency', url: 'https://www.baeldung.com/java-concurrency', type: 'Guide' }, { label: 'Spring Boot Docs', url: 'https://docs.spring.io/spring-boot/index.html', type: 'Docs' }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lld',
+        number: 3,
+        title: 'Object-Oriented Design (LLD)',
+        accent: 'amber',
+        targetSeconds: 3600,
+        remainingSeconds: 3600,
+        completed: false,
+        expanded: false,
+        notes: '',
+        starterResources: [
+          { label: 'Refactoring.Guru Patterns', url: 'https://refactoring.guru/design-patterns', type: 'Guide' },
+          { label: 'Awesome LLD (Java Code)', url: 'https://github.com/ashishps1/awesome-low-level-design', type: 'Practice' },
+          { label: 'Martin Fowler Architecture', url: 'https://martinfowler.com/architecture/', type: 'Book' }
+        ],
+        subcategories: [
+          {
+            id: 'lld-ood',
+            name: 'OOD & Design Patterns',
+            items: [
+              { id: 'lld-1', text: 'SOLID Principles & Clean Architecture', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Baeldung SOLID in Java', url: 'https://www.baeldung.com/solid-principles', type: 'Guide' }, { label: 'Martin Fowler', url: 'https://martinfowler.com/architecture/', type: 'Guide' }] },
+              { id: 'lld-2', text: 'Creational Patterns (Factory, Builder, Singleton)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Refactoring.Guru Creational', url: 'https://refactoring.guru/design-patterns/creational-patterns', type: 'Guide' }] },
+              { id: 'lld-3', text: 'Behavioral Patterns (Strategy, Observer, State, Command)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Refactoring.Guru Behavioral', url: 'https://refactoring.guru/design-patterns/behavioral-patterns', type: 'Guide' }] },
+              { id: 'lld-4', text: 'Structural Patterns (Adapter, Decorator, Proxy, Facade)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'Refactoring.Guru Structural', url: 'https://refactoring.guru/design-patterns/structural-patterns', type: 'Guide' }] },
+              { id: 'lld-5', text: 'Concurrency & Thread-Safety in LLD (Locks, Atomic ops)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Baeldung Java Concurrency', url: 'https://www.baeldung.com/java-concurrency', type: 'Guide' }] },
+              { id: 'lld-6', text: 'Machine Coding Practice (Parking Lot, Rate Limiter, Ledger, Job Queue)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Awesome LLD Repo', url: 'https://github.com/ashishps1/awesome-low-level-design', type: 'Practice' }] },
+              { id: 'lld-7', text: 'Unit Testing & Mocking (JUnit, Mockito, Edge Cases)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'JUnit 5 User Guide', url: 'https://junit.org/junit5/docs/current/user-guide/', type: 'Docs' }, { label: 'Mockito Docs', url: 'https://site.mockito.org/', type: 'Docs' }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hld',
+        number: 4,
+        title: 'System Design (HLD) & Cloud/DevOps',
+        accent: 'violet',
+        targetSeconds: 3600,
+        remainingSeconds: 3600,
+        completed: false,
+        expanded: false,
+        notes: '',
+        starterResources: [
+          { label: 'Hello Interview System Design', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction', type: 'Guide' },
+          { label: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer', type: 'Guide' },
+          { label: 'Microservices.io Patterns', url: 'https://microservices.io/patterns/index.html', type: 'Docs' },
+          { label: 'Google SRE Book (Free)', url: 'https://sre.google/sre-book/table-of-contents/', type: 'Book' }
+        ],
+        subcategories: [
+          {
+            id: 'hld-dist',
+            name: 'Distributed Systems & Microservices',
+            items: [
+              { id: 'hld-1', text: 'Microservices vs Monolith, API Gateway & Service Discovery', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Microservices.io Patterns', url: 'https://microservices.io/patterns/index.html', type: 'Docs' }, { label: 'Hello Interview HLD', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction', type: 'Guide' }] },
+              { id: 'hld-2', text: 'Resilience (Circuit Breaker, Fallback, Retries, Backpressure)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Martin Fowler CircuitBreaker', url: 'https://martinfowler.com/bliki/CircuitBreaker.html', type: 'Guide' }, { label: 'AWS Builders Library', url: 'https://aws.amazon.com/builders-library/', type: 'Guide' }] },
+              { id: 'hld-3', text: 'Consistency Patterns (Saga, Event Sourcing, CQRS)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'Microservices.io Saga', url: 'https://microservices.io/patterns/data/saga.html', type: 'Docs' }] },
+              { id: 'hld-4', text: 'Caching (Redis, Eviction, Cache-Aside/Write-Through)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Redis Patterns Docs', url: 'https://redis.io/docs/latest/develop/use/patterns/', type: 'Docs' }, { label: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer#cache', type: 'Guide' }] },
+              { id: 'hld-5', text: 'Observability (Distributed Tracing, Logging, Alerting, MTTR)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Google SRE Book', url: 'https://sre.google/sre-book/table-of-contents/', type: 'Book' }] },
+              { id: 'hld-6', text: 'Deployment Strategies (Blue-Green, Canary, Strangler Pattern)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'Martin Fowler Strangler', url: 'https://martinfowler.com/bliki/StranglerFigApplication.html', type: 'Guide' }] }
+            ]
+          },
+          {
+            id: 'hld-cloud',
+            name: 'Cloud, Messaging & Infrastructure (Repo Sec 3)',
+            items: [
+              { id: 'cld-1', text: 'AWS Compute (ECS/Fargate vs EKS vs EC2 vs Lambda)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'AWS Architecture Center', url: 'https://aws.amazon.com/architecture/', type: 'Docs' }] },
+              { id: 'cld-2', text: 'Load Balancing (ALB/NLB), Health Checks & Auto Scaling', priority: 'P0', done: false, pinned: false, resources: [{ label: 'System Design Primer LB', url: 'https://github.com/donnemartin/system-design-primer#load-balancer', type: 'Guide' }] },
+              { id: 'cld-3', text: 'Messaging & Streaming (SQS Standard/FIFO, DLQ, SNS, Kafka/Kinesis)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Apache Kafka Docs', url: 'https://kafka.apache.org/documentation/', type: 'Docs' }, { label: 'AWS SQS Guide', url: 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html', type: 'Docs' }] },
+              { id: 'cld-4', text: 'Capacity Planning (Throughput, Utilization, p95 Latency)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Hello Interview Numbers', url: 'https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction', type: 'Guide' }] },
+              { id: 'cld-5', text: 'Multi-Region HA/DR, RTO/RPO, Backup & Runbooks', priority: 'P0', done: false, pinned: false, resources: [{ label: 'AWS Builders Library', url: 'https://aws.amazon.com/builders-library/', type: 'Guide' }] },
+              { id: 'cld-6', text: 'Containers (Dockerfiles, Multi-stage Builds, Security/Isolation)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Docker Official Docs', url: 'https://docs.docker.com/get-started/', type: 'Docs' }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ai-resume',
+        number: 5,
+        title: 'Agentic AI, LLM Eng & Resume Projects',
+        accent: 'rose',
+        targetSeconds: 3600,
+        remainingSeconds: 3600,
+        completed: false,
+        expanded: false,
+        notes: '',
+        starterResources: [
+          { label: 'Anthropic: Effective Agents', url: 'https://www.anthropic.com/engineering/building-effective-agents', type: 'Guide' },
+          { label: 'Anthropic API & Tool Docs', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview', type: 'Docs' },
+          { label: 'MCP Official Docs', url: 'https://modelcontextprotocol.io/introduction', type: 'Docs' },
+          { label: 'Hamel Husain: AI Evals', url: 'https://hamel.dev/blog/posts/evals/', type: 'Guide' }
+        ],
+        subcategories: [
+          {
+            id: 'ai-agents',
+            name: 'Agent Fundamentals & Orchestration (Repo Sec 1)',
+            items: [
+              { id: 'ai-a1', text: 'Core Agent Loop (Observe, Decide, Act, Inspect, Stop)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Effective Agents', url: 'https://www.anthropic.com/engineering/building-effective-agents', type: 'Guide' }] },
+              { id: 'ai-a2', text: 'LLM Workflows vs Autonomous Agents & HITL Approvals', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Agents Guide', url: 'https://www.anthropic.com/engineering/building-effective-agents', type: 'Guide' }] },
+              { id: 'ai-a3', text: 'Planning, ReAct Patterns & Tool-Use Loops', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Tool Use', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview', type: 'Docs' }, { label: 'MCP Intro', url: 'https://modelcontextprotocol.io/introduction', type: 'Docs' }] },
+              { id: 'ai-a4', text: 'Durable Execution, State Graphs, Checkpointing & Retries', priority: 'P0', done: false, pinned: false, resources: [{ label: 'LangGraph Docs', url: 'https://langchain-ai.github.io/langgraph/', type: 'Docs' }] },
+              { id: 'ai-a5', text: 'Stop Conditions, Turn Budgets & Short/Long-Term Memory', priority: 'P1', done: false, pinned: false, resources: [{ label: 'LangGraph Memory', url: 'https://langchain-ai.github.io/langgraph/', type: 'Docs' }] }
+            ]
+          },
+          {
+            id: 'ai-rag',
+            name: 'RAG & Retrieval Engineering',
+            items: [
+              { id: 'ai-r1', text: 'Dense vs Sparse (BM25) & Hybrid Search', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Contextual RAG', url: 'https://www.anthropic.com/engineering/contextual-retrieval', type: 'Guide' }] },
+              { id: 'ai-r2', text: 'Embeddings, Vector DBs & Indexes (HNSW, IVF)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Pinecone RAG Learn', url: 'https://www.pinecone.io/learn/retrieval-augmented-generation/', type: 'Guide' }] },
+              { id: 'ai-r3', text: 'RAG vs Long-Context vs Fine-Tuning Trade-offs', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Prompting Docs', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview', type: 'Docs' }] },
+              { id: 'ai-r4', text: 'Retrieval & Answer Eval (recall@k, MRR, nDCG, Faithfulness)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Eugene Yan LLM Evals', url: 'https://eugeneyan.com/writing/llm-evaluators/', type: 'Guide' }] },
+              { id: 'ai-r5', text: 'Chunking, Reranking, Query Rewriting & Citations', priority: 'P1', done: false, pinned: false, resources: [{ label: 'Anthropic Contextual RAG', url: 'https://www.anthropic.com/engineering/contextual-retrieval', type: 'Guide' }] }
+            ]
+          },
+          {
+            id: 'ai-evals',
+            name: 'Evals, AI System Design & Resume Deep Dive',
+            items: [
+              { id: 'ai-e1', text: 'LLM-as-Judge, Golden Datasets & Regression Tests', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Hamel Husain Evals', url: 'https://hamel.dev/blog/posts/evals/', type: 'Guide' }, { label: 'Anthropic Evals', url: 'https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests', type: 'Docs' }] },
+              { id: 'ai-e2', text: 'Calculate Throughput, Token Cost & p95 Latency', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Prompt Caching', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching', type: 'Docs' }] },
+              { id: 'ai-e3', text: 'Agentic System Design (Job-Search, Code-Review, Support Agents)', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Effective Agents', url: 'https://www.anthropic.com/engineering/building-effective-agents', type: 'Guide' }] },
+              { id: 'ai-e4', text: 'Failure Modes, State Recovery & Write-Tool Approvals', priority: 'P0', done: false, pinned: false, resources: [{ label: 'Anthropic Guardrails', url: 'https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks', type: 'Docs' }] },
+              { id: 'ai-e5', text: 'End-to-End Project Walkthrough (Architecture, Trade-offs, Impact)', priority: 'P1', done: false, pinned: false, resources: [{ label: 'Tech Interview Behavioral', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', type: 'Guide' }] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const ACCENTS = {
+      emerald: {
+        topBar: 'bg-emerald-500',
+        glow: 'ring-2 ring-emerald-500/60 border-emerald-500/70 shadow-[0_0_30px_-8px_rgba(16,185,129,0.35)]',
+        badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        btn: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+        text: 'text-emerald-400',
+        dot: 'bg-emerald-500',
+        ping: 'bg-emerald-400',
+        checkbox: 'accent-emerald-500'
+      },
+      sky: {
+        topBar: 'bg-sky-500',
+        glow: 'ring-2 ring-sky-500/60 border-sky-500/70 shadow-[0_0_30px_-8px_rgba(56,189,248,0.35)]',
+        badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        btn: 'bg-sky-600 hover:bg-sky-500 text-white',
+        text: 'text-sky-400',
+        dot: 'bg-sky-500',
+        ping: 'bg-sky-400',
+        checkbox: 'accent-sky-500'
+      },
+      amber: {
+        topBar: 'bg-amber-500',
+        glow: 'ring-2 ring-amber-500/60 border-amber-500/70 shadow-[0_0_30px_-8px_rgba(245,158,11,0.35)]',
+        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        btn: 'bg-amber-600 hover:bg-amber-500 text-white',
+        text: 'text-amber-400',
+        dot: 'bg-amber-500',
+        ping: 'bg-amber-400',
+        checkbox: 'accent-amber-500'
+      },
+      violet: {
+        topBar: 'bg-violet-500',
+        glow: 'ring-2 ring-violet-500/60 border-violet-500/70 shadow-[0_0_30px_-8px_rgba(139,92,246,0.35)]',
+        badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+        btn: 'bg-violet-600 hover:bg-violet-500 text-white',
+        text: 'text-violet-400',
+        dot: 'bg-violet-500',
+        ping: 'bg-violet-400',
+        checkbox: 'accent-violet-500'
+      },
+      rose: {
+        topBar: 'bg-rose-500',
+        glow: 'ring-2 ring-rose-500/60 border-rose-500/70 shadow-[0_0_30px_-8px_rgba(244,63,94,0.35)]',
+        badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        btn: 'bg-rose-600 hover:bg-rose-500 text-white',
+        text: 'text-rose-400',
+        dot: 'bg-rose-500',
+        ping: 'bg-rose-400',
+        checkbox: 'accent-rose-500'
+      }
+    };
+
+    const PRIORITY_BADGES = {
+      P0: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+      P1: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      P2: 'bg-sky-500/15 text-sky-300 border-sky-500/35'
+    };
+
+    const RESOURCE_TYPE_STYLES = {
+      Practice: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/20',
+      Guide: 'bg-sky-500/10 text-sky-300 border-sky-500/25 hover:bg-sky-500/20',
+      Docs: 'bg-violet-500/10 text-violet-300 border-violet-500/25 hover:bg-violet-500/20',
+      Book: 'bg-amber-500/10 text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
+      Video: 'bg-rose-500/10 text-rose-300 border-rose-500/25 hover:bg-rose-500/20'
+    };
+
+    // Global State
+    let state = {
+      currentDate: getTodayISO(),
+      soundEnabled: true,
+      activeBlockId: null,
+      priorityFilter: 'ALL',
+      searchQuery: '',
+      blocks: JSON.parse(JSON.stringify(DEFAULT_BLOCKS)),
+      history: []
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+    let resourceModalTarget = null;
+
+    // --- Date & Formatting Helpers ---
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateReadable(iso) {
+      try {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function formatHHMMSS(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function playCompletionChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.6);
+        });
+      } catch (err) {
+        console.warn('Web Audio API unavailable:', err);
+      }
+    }
+
+    function showToast(message, dotColor = 'bg-emerald-400') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-dot').className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotColor}`;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    // --- Persistence ---
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentDate: state.currentDate,
+          soundEnabled: state.soundEnabled,
+          blocks: state.blocks,
+          history: state.history
+        }));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
+        if (Array.isArray(parsed.history)) state.history = parsed.history;
+        if (Array.isArray(parsed.blocks) && parsed.blocks.length === 5) {
+          state.blocks = parsed.blocks;
+          // Backfill curated starterResources and per-item resources for existing saved states
+          state.blocks.forEach((b, bIdx) => {
+            const defBlock = DEFAULT_BLOCKS[bIdx];
+            if (!defBlock) return;
+            if (!Array.isArray(b.starterResources) || b.starterResources.length === 0) {
+              b.starterResources = JSON.parse(JSON.stringify(defBlock.starterResources || []));
+            }
+            const defItemMap = new Map();
+            defBlock.subcategories.forEach(s => s.items.forEach(i => defItemMap.set(i.id, i)));
+            b.subcategories.forEach(sub => {
+              sub.items.forEach(item => {
+                if (!Array.isArray(item.resources)) {
+                  const defItem = defItemMap.get(item.id);
+                  item.resources = defItem && Array.isArray(defItem.resources)
+                    ? JSON.parse(JSON.stringify(defItem.resources))
+                    : [];
+                }
+              });
+            });
+          });
+        }
+
+        const today = getTodayISO();
+        if (parsed.currentDate && parsed.currentDate !== today) {
+          const stats = computeMetrics();
+          if (stats.completedSeconds > 0 || stats.completedBlocks > 0) {
+            saveHistorySnapshot(parsed.currentDate);
+          }
+          // Roll over timers for new day, preserve cumulative roadmap checkmarks
+          state.blocks.forEach(b => {
+            b.remainingSeconds = b.targetSeconds;
+            b.completed = false;
+          });
+          state.currentDate = today;
+          saveState();
+        } else {
+          state.currentDate = today;
+        }
+      } catch (err) {
+        console.error('Failed to load state:', err);
+      }
+    }
+
+    // --- Metrics & History ---
+
+    function getAllBlockItems(block) {
+      return block.subcategories.flatMap(sub => sub.items);
+    }
+
+    function computeMetrics() {
+      let totalTargetSeconds = 0;
+      let completedSeconds = 0;
+      let completedBlocks = 0;
+      let totalTopics = 0;
+      let doneTopics = 0;
+      let totalP0 = 0;
+      let doneP0 = 0;
+
+      state.blocks.forEach(block => {
+        totalTargetSeconds += block.targetSeconds;
+        const elapsed = Math.max(0, block.targetSeconds - block.remainingSeconds);
+        completedSeconds += block.completed ? Math.max(elapsed, block.targetSeconds) : elapsed;
+        if (block.completed) completedBlocks++;
+
+        getAllBlockItems(block).forEach(item => {
+          totalTopics++;
+          if (item.done) doneTopics++;
+          if (item.priority === 'P0') {
+            totalP0++;
+            if (item.done) doneP0++;
+          }
+        });
+      });
+
+      const clampedCompleted = Math.min(completedSeconds, totalTargetSeconds);
+      const timerPct = totalTargetSeconds > 0 ? (clampedCompleted / totalTargetSeconds) * 100 : 0;
+      const masteryPct = totalTopics > 0 ? (doneTopics / totalTopics) * 100 : 0;
+      const p0Pct = totalP0 > 0 ? (doneP0 / totalP0) * 100 : 0;
+
+      return {
+        totalTargetSeconds,
+        completedSeconds: clampedCompleted,
+        completedBlocks,
+        timerPct,
+        totalTopics,
+        doneTopics,
+        masteryPct,
+        totalP0,
+        doneP0,
+        p0Pct
+      };
+    }
+
+    function saveHistorySnapshot(dateStr = state.currentDate) {
+      const metrics = computeMetrics();
+      const blockSummaries = state.blocks.map(b => {
+        const items = getAllBlockItems(b);
+        const pinned = items.filter(i => i.pinned).map(i => ({ text: i.text, priority: i.priority, done: i.done }));
+        const elapsed = Math.max(0, b.targetSeconds - b.remainingSeconds);
+        const timeSpent = b.completed ? Math.max(elapsed, b.targetSeconds) : elapsed;
+        return {
+          id: b.id,
+          title: b.title,
+          accent: b.accent,
+          timeSpent,
+          completed: b.completed,
+          pinned,
+          notes: (b.notes || '').trim()
+        };
+      });
+
+      const entry = {
+        date: dateStr,
+        savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        completedSeconds: metrics.completedSeconds,
+        totalTargetSeconds: metrics.totalTargetSeconds,
+        completedBlocks: metrics.completedBlocks,
+        timerPct: Number(metrics.timerPct.toFixed(1)),
+        masteryText: `${metrics.doneTopics}/${metrics.totalTopics}`,
+        p0Pct: Math.round(metrics.p0Pct),
+        blockSummaries
+      };
+
+      const idx = state.history.findIndex(h => h.date === dateStr);
+      if (idx >= 0) {
+        state.history[idx] = entry;
+      } else {
+        state.history.unshift(entry);
+      }
+      state.history = state.history.slice(0, 90);
+      saveState();
+      renderHistory();
+    }
+
+    // --- Timer Engine ---
+
+    function startBlockTimer(blockId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+
+      if (block.remainingSeconds <= 0) {
+        block.remainingSeconds = block.targetSeconds;
+        block.completed = false;
+      }
+
+      // Auto-pause any other running block
+      state.activeBlockId = blockId;
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(tickActiveTimer, 1000);
+
+      updateUI();
+      saveState();
+    }
+
+    function pauseActiveTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      state.activeBlockId = null;
+      updateUI();
+      saveState();
+    }
+
+    function toggleBlockTimer(blockId) {
+      if (state.activeBlockId === blockId) {
+        pauseActiveTimer();
+      } else {
+        startBlockTimer(blockId);
+      }
+    }
+
+    function tickActiveTimer() {
+      if (!state.activeBlockId) {
+        pauseActiveTimer();
+        return;
+      }
+      const block = state.blocks.find(b => b.id === state.activeBlockId);
+      if (!block) {
+        pauseActiveTimer();
+        return;
+      }
+
+      if (block.remainingSeconds > 0) {
+        block.remainingSeconds -= 1;
+      }
+
+      if (block.remainingSeconds <= 0) {
+        block.remainingSeconds = 0;
+        block.completed = true;
+        pauseActiveTimer();
+        playCompletionChime();
+        showToast(`Block ${block.number} (${block.title}) completed!`, 'bg-emerald-400');
+        saveHistorySnapshot(state.currentDate);
+      } else {
+        updateLiveTimerDOM(block);
+        updateDashboardAndBanner();
+        saveState();
+      }
+    }
+
+    function resetBlockTimer(blockId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      if (state.activeBlockId === blockId) pauseActiveTimer();
+      block.remainingSeconds = block.targetSeconds;
+      block.completed = false;
+      saveState();
+      updateUI();
+      showToast(`Reset Block ${block.number} timer`, 'bg-sky-400');
+    }
+
+    function adjustBlockDuration(blockId, deltaMinutes) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      const newTarget = Math.max(300, Math.min(180 * 60, block.targetSeconds + deltaMinutes * 60));
+      const diff = newTarget - block.targetSeconds;
+      block.targetSeconds = newTarget;
+      block.remainingSeconds = Math.max(0, block.remainingSeconds + diff);
+      if (block.remainingSeconds > 0 && block.completed) block.completed = false;
+      saveState();
+      updateUI();
+    }
+
+    function setCustomBlockMinutes(blockId, minutesVal) {
+      const mins = parseInt(minutesVal, 10);
+      if (isNaN(mins) || mins < 1 || mins > 180) {
+        showToast('Enter between 1 and 180 minutes', 'bg-amber-400');
+        return;
+      }
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      if (state.activeBlockId === blockId) pauseActiveTimer();
+      block.targetSeconds = mins * 60;
+      block.remainingSeconds = mins * 60;
+      block.completed = false;
+      saveState();
+      updateUI();
+      showToast(`Block ${block.number} set to ${mins}m`, 'bg-sky-400');
+    }
+
+    function toggleBlockComplete(blockId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      block.completed = !block.completed;
+      if (block.completed && state.activeBlockId === blockId) pauseActiveTimer();
+      if (block.completed) {
+        playCompletionChime();
+        showToast(`Marked Block ${block.number} complete!`, 'bg-emerald-400');
+      }
+      saveState();
+      updateUI();
+    }
+
+    function toggleBlockExpand(blockId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      block.expanded = !block.expanded;
+      saveState();
+      renderBlocks();
+    }
+
+    // --- Roadmap Item Actions ---
+
+    function toggleItemDone(blockId, subId, itemId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      const sub = block?.subcategories.find(s => s.id === subId);
+      const item = sub?.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      updateDashboardAndBanner();
+      renderBlocks();
+    }
+
+    function toggleItemPin(blockId, subId, itemId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      const sub = block?.subcategories.find(s => s.id === subId);
+      const item = sub?.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.pinned = !item.pinned;
+      saveState();
+      updateDashboardAndBanner();
+      renderBlocks();
+      if (item.pinned) {
+        showToast('Pinned to Today\'s Focus', 'bg-amber-400');
+      }
+    }
+
+    function addCustomTopic(event, blockId) {
+      event.preventDefault();
+      const input = document.getElementById(`custom-topic-input-${blockId}`);
+      const prioritySelect = document.getElementById(`custom-topic-prio-${blockId}`);
+      const urlInput = document.getElementById(`custom-topic-url-${blockId}`);
+      const text = input?.value.trim();
+      if (!text) return;
+
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+
+      let customSub = block.subcategories.find(s => s.id === `${blockId}-custom`);
+      if (!customSub) {
+        customSub = { id: `${blockId}-custom`, name: 'Custom Topics', items: [] };
+        block.subcategories.push(customSub);
+      }
+
+      const rawUrl = urlInput?.value.trim();
+      const resources = [];
+      if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+        resources.push({ label: 'Resource Link', url: rawUrl, type: 'Guide', custom: true });
+      }
+
+      customSub.items.push({
+        id: `custom-${Date.now()}`,
+        text,
+        priority: prioritySelect?.value || 'P0',
+        done: false,
+        pinned: true,
+        custom: true,
+        resources
+      });
+
+      block.expanded = true;
+      saveState();
+      updateUI();
+      showToast('Custom topic added & pinned for today', 'bg-sky-400');
+    }
+
+    function openResourceModal(blockId, subId, itemId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      const sub = block?.subcategories.find(s => s.id === subId);
+      const item = sub?.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      resourceModalTarget = { blockId, subId, itemId };
+      document.getElementById('resource-modal-topic').textContent = `Topic: ${item.text}`;
+      document.getElementById('res-label-input').value = '';
+      document.getElementById('res-url-input').value = '';
+      document.getElementById('res-type-input').value = 'Guide';
+      document.getElementById('resource-modal').classList.remove('hidden');
+      document.getElementById('res-label-input').focus();
+    }
+
+    function closeResourceModal() {
+      resourceModalTarget = null;
+      document.getElementById('resource-modal').classList.add('hidden');
+    }
+
+    function deleteItemResource(blockId, subId, itemId, resIndex) {
+      const block = state.blocks.find(b => b.id === blockId);
+      const sub = block?.subcategories.find(s => s.id === subId);
+      const item = sub?.items.find(i => i.id === itemId);
+      if (!item || !Array.isArray(item.resources)) return;
+      item.resources.splice(resIndex, 1);
+      saveState();
+      updateUI();
+      showToast('Resource link removed', 'bg-zinc-400');
+    }
+
+    function deleteCustomTopic(blockId, subId, itemId) {
+      const block = state.blocks.find(b => b.id === blockId);
+      const sub = block?.subcategories.find(s => s.id === subId);
+      if (!sub) return;
+      sub.items = sub.items.filter(i => i.id !== itemId);
+      if (sub.id.endsWith('-custom') && sub.items.length === 0) {
+        block.subcategories = block.subcategories.filter(s => s.id !== subId);
+      }
+      saveState();
+      updateUI();
+    }
+
+    function updateBlockNotes(blockId, val) {
+      const block = state.blocks.find(b => b.id === blockId);
+      if (!block) return;
+      block.notes = val;
+      saveState();
+    }
+
+    // --- Rendering ---
+
+    function updateSoundButton() {
+      const iconEl = document.getElementById('sound-icon');
+      const labelEl = document.getElementById('sound-label');
+      if (state.soundEnabled) {
+        labelEl.textContent = 'Sound: On';
+        iconEl.innerHTML = `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`;
+      } else {
+        labelEl.textContent = 'Sound: Off';
+        iconEl.innerHTML = `<svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`;
+      }
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const val = btn.getAttribute('data-filter');
+        const active = val === state.priorityFilter;
+        if (active) {
+          if (val === 'P0') btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-rose-500/20 border-rose-500/50 text-rose-200';
+          else if (val === 'P1') btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-200';
+          else if (val === 'P2') btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-sky-500/20 border-sky-500/50 text-sky-200';
+          else btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-zinc-100 border-zinc-100 text-zinc-950';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700';
+        }
+      });
+    }
+
+    function updateDashboardAndBanner() {
+      const m = computeMetrics();
+
+      document.getElementById('today-date-label').textContent = formatDateReadable(state.currentDate);
+      document.getElementById('metric-timer-text').textContent = `${formatHHMMSS(m.completedSeconds)} / ${formatHHMMSS(m.totalTargetSeconds)}`;
+      document.getElementById('metric-timer-pct').textContent = `${m.timerPct.toFixed(1)}%`;
+      document.getElementById('metric-timer-bar').style.width = `${m.timerPct}%`;
+
+      document.getElementById('metric-blocks-text').innerHTML = `${m.completedBlocks} / 5 <span class="text-sm font-sans font-medium text-zinc-400">finished</span>`;
+      document.getElementById('metric-blocks-dots').innerHTML = state.blocks.map(b => {
+        const acc = ACCENTS[b.accent];
+        return `<span title="Block ${b.number}: ${escapeHTML(b.title)}" class="h-2 flex-1 rounded-full ${b.completed ? acc.topBar : 'bg-zinc-800'} transition-all"></span>`;
+      }).join('');
+
+      document.getElementById('metric-mastery-text').innerHTML = `${m.doneTopics} / ${m.totalTopics} <span class="text-sm font-sans font-medium text-zinc-400">topics</span>`;
+      document.getElementById('metric-mastery-pct').textContent = `${Math.round(m.masteryPct)}%`;
+      document.getElementById('metric-mastery-bar').style.width = `${m.masteryPct}%`;
+
+      document.getElementById('metric-p0-pct').textContent = `${Math.round(m.p0Pct)}%`;
+      document.getElementById('metric-p0-count').textContent = `${m.doneP0} / ${m.totalP0} P0`;
+      document.getElementById('metric-p0-bar').style.width = `${m.p0Pct}%`;
+
+      // Sticky Active Banner
+      const banner = document.getElementById('active-banner');
+      if (state.activeBlockId) {
+        const active = state.blocks.find(b => b.id === state.activeBlockId);
+        if (active) {
+          const acc = ACCENTS[active.accent];
+          const pinnedItems = getAllBlockItems(active).filter(i => i.pinned);
+          banner.classList.remove('hidden');
+          document.getElementById('banner-title').textContent = `Block ${active.number}: ${active.title}`;
+          document.getElementById('banner-time').textContent = formatHHMMSS(active.remainingSeconds);
+          document.getElementById('banner-dot').className = `relative inline-flex rounded-full h-3 w-3 ${acc.dot}`;
+          document.getElementById('banner-ping').className = `animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${acc.ping}`;
+
+          const focusRow = document.getElementById('banner-focus-row');
+          if (pinnedItems.length > 0) {
+            focusRow.innerHTML = `<span class="text-amber-400 font-semibold mr-1.5">★ Today's Focus:</span>` +
+              pinnedItems.map(i => {
+                const firstRes = i.resources && i.resources[0];
+                if (firstRes) {
+                  return `<a href="${escapeHTML(firstRes.url)}" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-500/50 hover:text-amber-300 transition">${escapeHTML(i.text)} ↗</a>`;
+                }
+                return escapeHTML(i.text);
+              }).join(' • ');
+          } else {
+            focusRow.innerHTML = `<span class="text-zinc-500">Tip: Click the ★ icon on any topic in this block to pin it as Today's Focus</span>`;
+          }
+          document.title = `${formatHHMMSS(active.remainingSeconds)} • ${active.title}`;
+        }
+      } else {
+        banner.classList.add('hidden');
+        document.title = 'SDE Roadmap & 5-Hour Daily Tracker';
+      }
+    }
+
+    function updateLiveTimerDOM(block) {
+      const timeEl = document.getElementById(`timer-display-${block.id}`);
+      const barEl = document.getElementById(`timer-bar-${block.id}`);
+      if (timeEl) timeEl.textContent = formatHHMMSS(block.remainingSeconds);
+      const elapsed = Math.max(0, block.targetSeconds - block.remainingSeconds);
+      const pct = block.targetSeconds > 0 ? Math.min(100, (elapsed / block.targetSeconds) * 100) : 0;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function renderBlocks() {
+      const grid = document.getElementById('blocks-grid');
+      const query = state.searchQuery.trim().toLowerCase();
+      const prio = state.priorityFilter;
+
+      grid.innerHTML = state.blocks.map((block, index) => {
+        const acc = ACCENTS[block.accent];
+        const isRunning = state.activeBlockId === block.id;
+        const elapsed = Math.max(0, block.targetSeconds - block.remainingSeconds);
+        const timerPct = block.completed ? 100 : (block.targetSeconds > 0 ? Math.min(100, (elapsed / block.targetSeconds) * 100) : 0);
+        const targetMins = Math.round(block.targetSeconds / 60);
+
+        const allItems = getAllBlockItems(block);
+        const doneCount = allItems.filter(i => i.done).length;
+        const totalCount = allItems.length;
+        const masteryPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        const pinnedItems = allItems.filter(i => i.pinned);
+
+        // Filter subcategories by priority and search query
+        const filteredSubs = block.subcategories.map(sub => {
+          const items = sub.items.filter(item => {
+            const matchesPrio = prio === 'ALL' || item.priority === prio;
+            const matchesSearch = !query || item.text.toLowerCase().includes(query) || sub.name.toLowerCase().includes(query);
+            return matchesPrio && matchesSearch;
+          });
+          return { ...sub, items };
+        }).filter(sub => sub.items.length > 0);
+
+        const isFiltering = query.length > 0 || prio !== 'ALL';
+        const showExpanded = block.expanded || (isFiltering && filteredSubs.length > 0);
+        const spanClass = index === 4 ? 'lg:col-span-2' : '';
+
+        return `
+          <article class="glass-panel rounded-2xl border overflow-hidden transition-all duration-200 flex flex-col ${isRunning ? acc.glow : 'border-zinc-800/90 hover:border-zinc-700/90'} ${spanClass}">
+            <!-- Color-Coded Top Accent Bar -->
+            <div class="h-1.5 w-full ${acc.topBar}"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${acc.badge}">
+                      Block ${block.number} • ${targetMins}m
+                    </span>
+                    ${block.completed ? `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Done Today
+                      </span>
+                    ` : ''}
+                    ${isRunning ? `
+                      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-semibold bg-zinc-800 text-white border border-zinc-700">
+                        <span class="w-1.5 h-1.5 rounded-full ${acc.dot} animate-pulse"></span>
+                        Running
+                      </span>
+                    ` : ''}
+                  </div>
+                  <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">${escapeHTML(block.title)}</h2>
+                </div>
+
+                <button
+                  onclick="toggleBlockComplete('${block.id}')"
+                  class="shrink-0 p-2 rounded-xl border transition cursor-pointer ${block.completed ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30' : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'}"
+                  title="${block.completed ? 'Mark block incomplete' : 'Mark block complete for today'}"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Timer Box -->
+              <div class="mt-4 bg-zinc-950/80 border border-zinc-800/90 rounded-xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div id="timer-display-${block.id}" class="font-mono tabular-nums text-3xl sm:text-4xl font-bold tracking-tight ${block.completed ? 'text-emerald-400' : 'text-white'}">
+                      ${formatHHMMSS(block.remainingSeconds)}
+                    </div>
+                    <div class="text-[11px] text-zinc-500 font-mono mt-0.5">
+                      Target: ${formatHHMMSS(block.targetSeconds)}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      onclick="toggleBlockTimer('${block.id}')"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold shadow transition cursor-pointer ${isRunning ? 'bg-zinc-700 hover:bg-zinc-600 text-white' : acc.btn}"
+                    >
+                      ${isRunning ? `
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+                        <span>Pause</span>
+                      ` : `
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>${block.remainingSeconds < block.targetSeconds && block.remainingSeconds > 0 ? 'Resume' : 'Start'}</span>
+                      `}
+                    </button>
+
+                    <button
+                      onclick="resetBlockTimer('${block.id}')"
+                      class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition cursor-pointer"
+                      title="Reset block timer"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Timer Progress Bar -->
+                <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden mt-3.5">
+                  <div id="timer-bar-${block.id}" class="h-full ${block.completed ? 'bg-emerald-500' : acc.topBar} rounded-full transition-all duration-300" style="width: ${timerPct}%"></div>
+                </div>
+
+                <!-- Duration Adjusters -->
+                <div class="mt-3 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-zinc-500">Adjust:</span>
+                    <button onclick="adjustBlockDuration('${block.id}', -5)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-mono transition cursor-pointer">-5m</button>
+                    <button onclick="adjustBlockDuration('${block.id}', 5)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-mono transition cursor-pointer">+5m</button>
+                  </div>
+                  <form onsubmit="handleCustomMinSubmit(event, '${block.id}')" class="flex items-center gap-1.5">
+                    <input
+                      id="custom-min-${block.id}"
+                      type="number"
+                      min="1"
+                      max="180"
+                      value="${targetMins}"
+                      class="w-14 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs focus:outline-none focus:border-sky-500"
+                    />
+                    <button type="submit" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition cursor-pointer">Set</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Per-Block Roadmap Mastery Bar -->
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="text-zinc-400 font-medium">Track Mastery</span>
+                  <span class="font-mono tabular-nums text-zinc-300">${doneCount}/${totalCount} (${masteryPct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                  <div class="h-full ${acc.topBar} rounded-full transition-all duration-300" style="width: ${masteryPct}%"></div>
+                </div>
+              </div>
+
+              <!-- Pinned Today's Focus Pills (if any) -->
+              ${pinnedItems.length > 0 ? `
+                <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold text-amber-400 mr-0.5">★ Today's Focus:</span>
+                  ${pinnedItems.map(item => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] bg-amber-500/10 border border-amber-500/30 text-amber-200 max-w-full truncate">
+                      <span class="truncate">${escapeHTML(item.text)}</span>
+                    </span>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Expand / Collapse Curriculum Button -->
+              <div class="mt-4 pt-3 border-t border-zinc-800/80">
+                <button
+                  onclick="toggleBlockExpand('${block.id}')"
+                  class="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition cursor-pointer py-1"
+                >
+                  <span class="flex items-center gap-2">
+                    <svg class="w-4 h-4 ${acc.text}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <span>Roadmap Curriculum &amp; Notes</span>
+                  </span>
+                  <svg class="w-4 h-4 text-zinc-400 transform transition-transform duration-200 ${showExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+
+                ${showExpanded ? `
+                  <div class="mt-3 space-y-4">
+                    <!-- Curated Best-in-Class Starter Kit for this Track -->
+                    ${Array.isArray(block.starterResources) && block.starterResources.length > 0 ? `
+                      <div class="bg-zinc-950/75 border border-zinc-800/90 rounded-xl p-3">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                          <svg class="w-3.5 h-3.5 ${acc.text}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                          </svg>
+                          <span>Top Curated Resources for Track ${block.number}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${block.starterResources.map(res => `
+                            <a
+                              href="${escapeHTML(res.url)}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${RESOURCE_TYPE_STYLES[res.type] || RESOURCE_TYPE_STYLES.Guide}"
+                            >
+                              <span class="text-[10px] opacity-75 font-mono uppercase">${escapeHTML(res.type)}</span>
+                              <span>${escapeHTML(res.label)}</span>
+                              <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                          `).join('')}
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    ${filteredSubs.length === 0 ? `
+                      <div class="text-xs text-zinc-500 italic py-3 text-center bg-zinc-950/60 rounded-xl border border-zinc-800/70">
+                        No topics match the current filter/search in this block.
+                      </div>
+                    ` : filteredSubs.map(sub => `
+                      <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 flex items-center justify-between">
+                          <span>${escapeHTML(sub.name)}</span>
+                          <span class="font-mono text-[11px] text-zinc-500">${sub.items.filter(i => i.done).length}/${sub.items.length}</span>
+                        </h3>
+                        <ul class="space-y-1.5">
+                          ${sub.items.map(item => `
+                            <li class="bg-zinc-950/60 hover:bg-zinc-900/80 border ${item.pinned ? 'border-amber-500/40' : 'border-zinc-800/80'} rounded-xl px-3 py-2.5 transition">
+                              <div class="flex items-start justify-between gap-2">
+                                <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                                  <input
+                                    type="checkbox"
+                                    ${item.done ? 'checked' : ''}
+                                    onchange="toggleItemDone('${block.id}', '${sub.id}', '${item.id}')"
+                                    class="mt-0.5 w-4 h-4 rounded cursor-pointer ${acc.checkbox}"
+                                  />
+                                  <span class="text-xs sm:text-sm leading-snug ${item.done ? 'line-through text-zinc-500' : 'text-zinc-200'}">
+                                    ${escapeHTML(item.text)}
+                                  </span>
+                                </label>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                  <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${PRIORITY_BADGES[item.priority] || PRIORITY_BADGES.P0}">
+                                    ${item.priority}
+                                  </span>
+                                  <button
+                                    onclick="toggleItemPin('${block.id}', '${sub.id}', '${item.id}')"
+                                    class="p-1 rounded-lg transition cursor-pointer ${item.pinned ? 'text-amber-400 bg-amber-500/15' : 'text-zinc-600 hover:text-amber-400 hover:bg-zinc-800'}"
+                                    title="${item.pinned ? 'Unpin from Today\'s Focus' : 'Pin to Today\'s Focus'}"
+                                  >
+                                    <svg class="w-3.5 h-3.5" fill="${item.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                    </svg>
+                                  </button>
+                                  ${item.custom ? `
+                                    <button
+                                      onclick="deleteCustomTopic('${block.id}', '${sub.id}', '${item.id}')"
+                                      class="p-1 rounded-lg text-zinc-600 hover:text-rose-400 hover:bg-zinc-800 transition cursor-pointer"
+                                      title="Delete custom topic"
+                                    >
+                                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                      </svg>
+                                    </button>
+                                  ` : ''}
+                                </div>
+                              </div>
+
+                              <!-- Per-Topic Curated Resource Pills -->
+                              <div class="mt-2 pl-6 flex flex-wrap items-center gap-1.5">
+                                ${(item.resources || []).map((res, rIdx) => `
+                                  <span class="inline-flex items-center rounded-md border text-[11px] font-medium overflow-hidden ${RESOURCE_TYPE_STYLES[res.type] || RESOURCE_TYPE_STYLES.Guide}">
+                                    <a
+                                      href="${escapeHTML(res.url)}"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1 px-2 py-0.5 transition"
+                                      title="Open ${escapeHTML(res.label)} (${escapeHTML(res.type)})"
+                                    >
+                                      <span>${escapeHTML(res.label)}</span>
+                                      <svg class="w-2.5 h-2.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    </a>
+                                    ${res.custom ? `
+                                      <button
+                                        onclick="deleteItemResource('${block.id}', '${sub.id}', '${item.id}', ${rIdx})"
+                                        class="px-1 py-0.5 hover:bg-black/20 transition cursor-pointer"
+                                        title="Remove custom link"
+                                      >×</button>
+                                    ` : ''}
+                                  </span>
+                                `).join('')}
+                                <button
+                                  onclick="openResourceModal('${block.id}', '${sub.id}', '${item.id}')"
+                                  class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 transition cursor-pointer"
+                                  title="Attach your own study link"
+                                >
+                                  + Link
+                                </button>
+                              </div>
+                            </li>
+                          `).join('')}
+                        </ul>
+                      </div>
+                    `).join('')}
+
+                    <!-- Add Custom Topic Form -->
+                    <form onsubmit="addCustomTopic(event, '${block.id}')" class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 pt-2 border-t border-zinc-800/70">
+                      <input
+                        id="custom-topic-input-${block.id}"
+                        type="text"
+                        placeholder="Add custom topic (e.g., LC 146 LRU Cache)..."
+                        class="sm:col-span-5 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500"
+                      />
+                      <input
+                        id="custom-topic-url-${block.id}"
+                        type="url"
+                        placeholder="Optional resource URL (https://...)"
+                        class="sm:col-span-4 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500"
+                      />
+                      <select
+                        id="custom-topic-prio-${block.id}"
+                        class="sm:col-span-1 px-2 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer"
+                      >
+                        <option value="P0">P0</option>
+                        <option value="P1">P1</option>
+                        <option value="P2">P2</option>
+                      </select>
+                      <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition cursor-pointer">
+                        + Add
+                      </button>
+                    </form>
+
+                    <!-- Daily Session Notes -->
+                    <div>
+                      <label class="block text-xs font-medium text-zinc-400 mb-1.5">Daily Session Notes (LeetCode links, takeaways)</label>
+                      <textarea
+                        rows="2"
+                        oninput="updateBlockNotes('${block.id}', this.value)"
+                        placeholder="Jot down problems solved, architecture trade-offs, or follow-ups..."
+                        class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-sky-500 resize-y"
+                      >${escapeHTML(block.notes || '')}</textarea>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById('history-list');
+      const countEl = document.getElementById('history-count-badge');
+      countEl.textContent = `${state.history.length} ${state.history.length === 1 ? 'day' : 'days'}`;
+
+      if (state.history.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 bg-zinc-950/60 border border-zinc-800/80 rounded-xl">
+            <p class="text-sm font-medium text-zinc-300">No study days logged yet</p>
+            <p class="text-xs text-zinc-500 mt-1">Click <span class="text-emerald-400 font-semibold">Save Today to Log</span> after completing your blocks to track your daily streak.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.history.map(entry => {
+        const activeBlocks = (entry.blockSummaries || []).filter(b => b.timeSpent > 0 || b.pinned.length > 0 || b.notes);
+        return `
+          <div class="bg-zinc-950/70 border border-zinc-800/90 rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm text-white">${formatDateReadable(entry.date)}</span>
+                  ${entry.date === state.currentDate ? '<span class="px-2 py-0.5 text-[10px] font-semibold uppercase rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Today</span>' : ''}
+                  ${entry.savedAt ? `<span class="text-[11px] text-zinc-500">Saved ${escapeHTML(entry.savedAt)}</span>` : ''}
+                </div>
+                <div class="text-xs text-zinc-400 font-mono mt-1">
+                  ${formatHHMMSS(entry.completedSeconds)} / ${formatHHMMSS(entry.totalTargetSeconds)} • ${entry.completedBlocks}/5 Blocks • Mastery: ${entry.masteryText || '-'} • P0: ${entry.p0Pct ?? '-'}%
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="w-24 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full" style="width: ${entry.timerPct}%"></div>
+                </div>
+                <span class="font-mono tabular-nums text-xs font-bold ${entry.timerPct >= 100 ? 'text-emerald-400' : 'text-sky-400'} w-11 text-right">${entry.timerPct}%</span>
+              </div>
+            </div>
+
+            ${activeBlocks.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2.5 border-t border-zinc-800/80">
+                ${activeBlocks.map(b => {
+                  const acc = ACCENTS[b.accent] || ACCENTS.sky;
+                  return `
+                    <div class="bg-zinc-900/60 border border-zinc-800/70 rounded-lg p-2.5 text-xs">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-semibold ${acc.text}">${escapeHTML(b.title)}</span>
+                        <span class="font-mono text-zinc-400">${formatHHMMSS(b.timeSpent)}</span>
+                      </div>
+                      ${b.pinned.length > 0 ? `
+                        <ul class="space-y-0.5 text-zinc-300 mb-1">
+                          ${b.pinned.map(p => `
+                            <li class="flex items-start gap-1.5">
+                              <span class="${p.done ? 'text-emerald-400' : 'text-amber-400'}">${p.done ? '✓' : '★'}</span>
+                              <span>${escapeHTML(p.text)} <span class="text-[10px] font-mono text-zinc-500">[${p.priority}]</span></span>
+                            </li>
+                          `).join('')}
+                        </ul>
+                      ` : ''}
+                      ${b.notes ? `<p class="text-zinc-400 bg-zinc-950/70 rounded px-2 py-1 mt-1"><span class="text-zinc-500">Notes:</span> ${escapeHTML(b.notes)}</p>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateUI() {
+      updateSoundButton();
+      updateFilterButtons();
+      updateDashboardAndBanner();
+      renderBlocks();
+      renderHistory();
+    }
+
+    // --- Handlers & Export/Import ---
+
+    function handleCustomMinSubmit(event, blockId) {
+      event.preventDefault();
+      const input = document.getElementById(`custom-min-${blockId}`);
+      if (input && input.value) setCustomBlockMinutes(blockId, input.value);
+    }
+
+    function performResetToday(saveFirst) {
+      pauseActiveTimer();
+      if (saveFirst) saveHistorySnapshot(state.currentDate);
+      state.blocks.forEach(b => {
+        b.remainingSeconds = b.targetSeconds;
+        b.completed = false;
+      });
+      saveState();
+      updateUI();
+      document.getElementById('reset-modal').classList.add('hidden');
+      showToast(saveFirst ? 'Saved to Log & reset today\'s timers!' : 'Today\'s timers reset', 'bg-sky-400');
+    }
+
+    function exportJSON() {
+      try {
+        const payload = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          currentDate: state.currentDate,
+          soundEnabled: state.soundEnabled,
+          blocks: state.blocks,
+          history: state.history
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sde-roadmap-tracker-${state.currentDate}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported tracker backup (.json)', 'bg-sky-400');
+      } catch (err) {
+        console.error(err);
+        showToast('Export failed', 'bg-rose-400');
+      }
+    }
+
+    function importJSON(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.blocks) || parsed.blocks.length !== 5) {
+            throw new Error('Invalid backup structure');
+          }
+          pauseActiveTimer();
+          state.currentDate = parsed.currentDate || getTodayISO();
+          if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
+          state.blocks = parsed.blocks;
+          state.history = Array.isArray(parsed.history) ? parsed.history : [];
+          saveState();
+          updateUI();
+          showToast('Backup imported successfully!', 'bg-emerald-400');
+        } catch (err) {
+          console.error(err);
+          showToast('Invalid JSON backup file', 'bg-rose-400');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- Boot ---
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateUI();
+
+      // Banner pause
+      document.getElementById('banner-toggle-btn').addEventListener('click', () => {
+        if (state.activeBlockId) pauseActiveTimer();
+      });
+
+      // Sound toggle
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        updateSoundButton();
+        if (state.soundEnabled) {
+          playCompletionChime();
+          showToast('Completion chime enabled', 'bg-emerald-400');
+        } else {
+          showToast('Completion chime muted', 'bg-zinc-400');
+        }
+      });
+
+      // Priority filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.priorityFilter = btn.getAttribute('data-filter');
+          updateFilterButtons();
+          renderBlocks();
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById('topic-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderBlocks();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderBlocks();
+      });
+
+      // Export / Import
+      document.getElementById('export-json-btn').addEventListener('click', exportJSON);
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          importJSON(file);
+          e.target.value = '';
+        }
+      });
+
+      // Reset Today Modal
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('reset-today-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('save-and-reset-btn').addEventListener('click', () => performResetToday(true));
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => performResetToday(false));
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+
+      // Daily History Log Actions
+      document.getElementById('save-today-log-btn').addEventListener('click', () => {
+        saveHistorySnapshot(state.currentDate);
+        showToast('Saved today\'s session to Daily Log!', 'bg-emerald-400');
+      });
+      document.getElementById('clear-history-btn').addEventListener('click', () => {
+        state.history = [];
+        saveState();
+        renderHistory();
+        showToast('Daily History Log cleared', 'bg-rose-400');
+      });
+
+      // Resource Modal Actions
+      const resourceModal = document.getElementById('resource-modal');
+      document.getElementById('close-resource-modal-btn').addEventListener('click', closeResourceModal);
+      document.getElementById('cancel-resource-btn').addEventListener('click', closeResourceModal);
+      resourceModal.addEventListener('click', (e) => {
+        if (e.target === resourceModal) closeResourceModal();
+      });
+      document.getElementById('resource-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!resourceModalTarget) return;
+        const { blockId, subId, itemId } = resourceModalTarget;
+        const label = document.getElementById('res-label-input').value.trim();
+        const url = document.getElementById('res-url-input').value.trim();
+        const type = document.getElementById('res-type-input').value;
+        if (!label || !url) return;
+
+        const block = state.blocks.find(b => b.id === blockId);
+        const sub = block?.subcategories.find(s => s.id === subId);
+        const item = sub?.items.find(i => i.id === itemId);
+        if (!item) return;
+
+        if (!Array.isArray(item.resources)) item.resources = [];
+        item.resources.push({ label, url, type, custom: true });
+        saveState();
+        closeResourceModal();
+        updateUI();
+        showToast('Study resource attached!', 'bg-sky-400');
+      });
+    });
+  </script>
+</body>
+</html>
